@@ -1,0 +1,104 @@
+Query 1: View all products (SELECT basics)
+product_id  product_name  unit_price  unit_cost
+----------  ------------  ----------  ---------
+1           Coffee        4.5         1.1      
+2           Pastry        3.75        1.4      
+3           Sandwich      8.5         3.6      
+4           Merchandise   18.0        9.0      
+
+Query 2: Units sold and revenue by product (JOIN, SUM, GROUP BY, ORDER BY)
+product_name  units_sold  revenue 
+------------  ----------  --------
+Coffee        27589       124150.5
+Sandwich      8081        68688.5 
+Pastry        12598       47242.5 
+Merchandise   1035        18630.0 
+
+Query 3: Gross profit and gross margin % by product (calculated columns)
+product_name  gross_profit  gross_margin_pct
+------------  ------------  ----------------
+Coffee        93802.6       75.6            
+Pastry        29605.3       62.7            
+Sandwich      39596.9       57.6            
+Merchandise   9315.0        50.0            
+
+Query 4: Revenue and gross profit by month (JOIN across 3 tables)
+month_name  revenue   gross_profit
+----------  --------  ------------
+Jan         17256.25  11474.55    
+Feb         23621.5   15665.9     
+Mar         18862.5   12495.8     
+Apr         23666.0   15759.2     
+May         27158.25  18221.05    
+Jun         20821.25  13856.75    
+Jul         21160.0   14134.4     
+Aug         26500.0   17562.6     
+Sep         22558.5   15008.0     
+Oct         17777.0   11886.5     
+Nov         18966.75  12620.45    
+Dec         20363.5   13634.6     
+
+Query 5: Monthly income statement (CTE + subquery)
+month_name  revenue   gross_profit  marketing_spend  fixed_costs  net_operating_income
+----------  --------  ------------  ---------------  -----------  --------------------
+Jan         17256.25  11474.55      831.0            12800.0      -2156.45            
+Feb         23621.5   15665.9       1470.0           12800.0      1395.9              
+Mar         18862.5   12495.8       654.0            12800.0      -958.2              
+Apr         23666.0   15759.2       904.0            12800.0      2055.2              
+May         27158.25  18221.05      1166.0           12800.0      4255.05             
+Jun         20821.25  13856.75      549.0            12800.0      507.75              
+Jul         21160.0   14134.4       574.0            12800.0      760.4               
+Aug         26500.0   17562.6       1340.0           12800.0      3422.6              
+Sep         22558.5   15008.0       1048.0           12800.0      1160.0              
+Oct         17777.0   11886.5       596.0            12800.0      -1509.5             
+Nov         18966.75  12620.45      874.0            12800.0      -1053.55            
+Dec         20363.5   13634.6       1096.0           12800.0      -261.4              
+
+Query 6: Months that lost money (two CTEs + WHERE)
+month_name  net_operating_income
+----------  --------------------
+Jan         -2156.45            
+Oct         -1509.5             
+Nov         -1053.55            
+Mar         -958.2              
+Dec         -261.4              
+
+Query 7: Top 3 months by revenue (ORDER BY + LIMIT)
+month_name  revenue 
+----------  --------
+May         27158.25
+Aug         26500.0 
+Apr         23666.0 
+
+Query 8: Each product's share of total revenue (subquery)
+product_name  revenue   pct_of_total_revenue
+------------  --------  --------------------
+Coffee        124150.5  48.0                
+Sandwich      68688.5   26.6                
+Pastry        47242.5   18.3                
+Merchandise   18630.0   7.2                 
+
+Query 9: Months with above-average marketing spend (subquery in WHERE)
+month_name  marketing_spend
+----------  ---------------
+Feb         1470.0         
+Aug         1340.0         
+May         1166.0         
+Dec         1096.0         
+Sep         1048.0         
+
+Query 10: Running total of revenue through the year (stretch: window function)
+month_name  revenue   running_total
+----------  --------  -------------
+Jan         17256.25  17256.25     
+Feb         23621.5   40877.75     
+Mar         18862.5   59740.25     
+Apr         23666.0   83406.25     
+May         27158.25  110564.5     
+Jun         20821.25  131385.75    
+Jul         21160.0   152545.75    
+Aug         26500.0   179045.75    
+Sep         22558.5   201604.25    
+Oct         17777.0   219381.25    
+Nov         18966.75  238348.0     
+Dec         20363.5   258711.5     
